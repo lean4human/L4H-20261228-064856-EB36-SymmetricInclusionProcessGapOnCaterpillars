@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-064856-EB36-SymmetricInclusionProcessGapOnCaterpillars",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd",
+      "source": {
+        "revision": "34db749ee9864982004c612a9f33a7f098487e83",
+        "path": "README.md",
+        "sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
+        "authors": [
+          "Yitzchak Shmalo"
+        ],
+        "locator": "Section 1, page 3, Conjecture 4",
+        "prior_credit": "Kim and Sau proved the identity for sufficiently large site weights and found counterexamples on tori. Shmalo established a small weight result on caterpillars and used the star chain of Feng, Miclo and Wang with spectral inclusion to treat stars of equal conductance."
+      },
+      "reading": {
+        "en": {
+          "statement": "For the symmetric inclusion process on every finite caterpillar tree $T$ with at least two vertices, every choice of positive edge conductances $c$ and positive site weights $\\alpha$ satisfies $\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$.",
+          "title": "One and two particle spectral gaps for the symmetric inclusion process on caterpillars",
+          "value": "This would determine whether a path with arbitrary attached leaves always prevents a pair of attracting particles from relaxing more slowly than one particle."
+        },
+        "zh": {
+          "statement": "对每棵至少有两个顶点的有限毛毛虫树 $T$，任取正边电导 $c$ 和正点权 $\\alpha$，对称包含过程的双粒子谱隙与单粒子谱隙相等，即 $\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$。",
+          "title": "毛毛虫树上对称包含过程的单粒子与双粒子谱隙",
+          "value": "这将判定在一条路径上任意添接叶子后，两个相互吸引的粒子是否始终不会比单个粒子弛豫得更慢。"
+        }
+      }
+    }
+  }
 }
