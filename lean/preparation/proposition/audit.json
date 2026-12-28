@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single-spine-vertex star and an all-spine path are both allowed.",
+      "clause": "size",
+      "conclusion": "The quantifiers cover all finite caterpillars allowed in the paper.",
+      "definitions": "The full vertex label type has n indices and the spine label type has m indices.",
+      "dependencies": "The source assumes connected graphs of at least two vertices and Lemma 7 identifies the spine representation.",
+      "hypotheses": "The size assumptions ensure nonempty spine and a graph with a nonzero eigenvalue.",
+      "nonvacuity": "A two-vertex graph may use both vertices on the spine.",
+      "quantifiers": "Each finite vertex count at least two and each spine size from one through that count are quantified.",
+      "scope_and_credit": "One-vertex degenerate spectral-gap conventions are outside the claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There may be zero, one or several leaves at a spine vertex.",
+      "clause": "spine",
+      "conclusion": "The symmetrized relation gives precisely a caterpillar with those leaf attachments.",
+      "definitions": "The forward relation joins consecutive initial indices or an initial index to one later leaf that names it as parent.",
+      "dependencies": "Lemma 7 establishes the unique leaf parent in the source representation.",
+      "hypotheses": "Parent labels lie on the spine by their type, and values at spine vertices are unused in edge membership.",
+      "nonvacuity": "Both ordinary stars and combs occur, and a full path also occurs.",
+      "quantifiers": "Every parent map from the vertex labels to the spine labels is allowed.",
+      "scope_and_credit": "The parent function imposes no physical ordering or restriction on leaf weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every edge may take its own positive real value.",
+      "clause": "edges",
+      "conclusion": "The formal rates define exactly the weighted undirected caterpillar.",
+      "definitions": "Conductances are symmetric and their strict positivity is equivalent to a declared edge in either orientation.",
+      "dependencies": "The opening definition specifies symmetry and positive weights on edges.",
+      "hypotheses": "Nonedge and self conductances vanish by nonnegativity and failure of strict positivity.",
+      "nonvacuity": "A single edge can have an arbitrary positive strength in the two-site test.",
+      "quantifiers": "The conductance predicate ranges over every ordered pair of vertices.",
+      "scope_and_credit": "The all-conductance claim extends the equal-conductance stars discussed in Remark 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Small, large and nonuniform values are included.",
+      "clause": "data",
+      "conclusion": "The comparison applies even when some weights are less than one.",
+      "definitions": "The weights are an independent real number for each vertex.",
+      "dependencies": "Conjecture 4 explicitly says all conductances and all site weights.",
+      "hypotheses": "Only strict positivity is required of a site weight.",
+      "nonvacuity": "The two-site Lean result allows two unrelated positive weights.",
+      "quantifiers": "Every conductance function satisfying the graph law and all positive site weights are quantified.",
+      "scope_and_credit": "The prior all-graph equality for weights at least one is a special case only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal summand has a zero difference.",
+      "clause": "one",
+      "conclusion": "This is the negated one-particle Markov generator.",
+      "definitions": "The rate is conductance times the destination site weight and the difference is source value minus destination value.",
+      "dependencies": "Page 1 identifies the one-particle process with the weighted random walk.",
+      "hypotheses": "Conductances on nonedges are zero.",
+      "nonvacuity": "The normalized two-site eigenvector explicitly gives the positive eigenvalue.",
+      "quantifiers": "The formula applies at each vertex and sums over every destination vertex.",
+      "scope_and_credit": "The generator and gap sign are preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant zero-eigenvalue eigenfunction is excluded.",
+      "clause": "walk",
+      "conclusion": "Least positive membership is exactly the source one-particle gap.",
+      "definitions": "The equation applies at every coordinate with the negated one-particle generator.",
+      "dependencies": "The paper defines the gap as the smallest nonzero eigenvalue of the negated generator.",
+      "hypotheses": "The real formulation suffices by reversibility.",
+      "nonvacuity": "Lean proves the two-site positive spectrum is a singleton.",
+      "quantifiers": "A positive real number belongs to the spectrum if a function on all vertices is a nonzero eigenvector.",
+      "scope_and_credit": "There is no assumption about the simplicity of positive eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self move gives zero and duplicate positions are included.",
+      "clause": "pair",
+      "conclusion": "This implements the source occupation rate, with exact multiplicity and negative-generator sign.",
+      "definitions": "Each move rate adds one to the site parameter precisely when the other particle occupies the destination.",
+      "dependencies": "The rates on page 1 give the same formula after passing from occupations to ordered representatives.",
+      "hypotheses": "The two summands for a shared starting site correspond to two particles at that site.",
+      "nonvacuity": "Lean checks that the attraction terms cancel when lifting a one-particle eigenfunction.",
+      "quantifiers": "Both particle positions and every destination are enumerated, including duplicate occupied sites.",
+      "scope_and_credit": "There is no exclusion of already occupied destinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is needed when both particles are at the same site.",
+      "clause": "symmetric",
+      "conclusion": "The resulting spectrum is precisely the two-particle occupation spectrum.",
+      "definitions": "Symmetry identifies values on the two representatives of the same occupation, while diagonal pairs are fixed.",
+      "dependencies": "The source has no particle labels, so quotienting via symmetric functions is required.",
+      "hypotheses": "Eigen-equations hold at all representatives.",
+      "nonvacuity": "The lift of a nonzero one-particle eigenfunction is nonzero at a diagonal entry, which Lean verifies.",
+      "quantifiers": "A nonzero function on all ordered pairs is required to satisfy symmetry everywhere.",
+      "scope_and_credit": "Antisymmetric ordered-pair modes are outside the spectrum under comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "It cannot be satisfied using zero or an unevaluated infimum of an empty spectrum.",
+      "clause": "gap",
+      "conclusion": "The target expresses equality of the exact gaps.",
+      "definitions": "IsLeast requires actual membership and a lower bound against every member.",
+      "dependencies": "Spectral inclusion, independently checked here at two particles, supplies the known upper inequality.",
+      "hypotheses": "Finite irreducible reversible chains supply actual positive minimum eigenvalues.",
+      "nonvacuity": "Lean proves the full shared least eigenvalue claim for every positive two-site instance.",
+      "quantifiers": "For every allowed model there is a common least value in both positive spectra.",
+      "scope_and_credit": "The general reverse inequality remains open within the assigned scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0c1b9e1ac3fbfd290ea9e604085cb547858ae22a91d230fd5cc8fbb82acff50",
+  "repository": "lean4human/L4H-20261228-064856-EB36-SymmetricInclusionProcessGapOnCaterpillars",
+  "reviewer_operation": "site-review--M1sR3ICw9acMyTX0rUC2DjyiS27eYKsENqCBnttM_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 4 is a complete statement on page 3. Its model and sign convention are fixed by the rates and gaps on pages 1 and 2. Lemma 7 shows that off any spine each vertex is a leaf adjacent to exactly one spine vertex. Number the spine consecutively from zero and every leaf afterward. The deposited forward predicate is precisely a consecutive spine edge or the edge to a leaf with its chosen spine parent. Conversely this construction is connected, has a path spine and no additional edges, since each leaf has exactly one parent. All allowable edge weights and positive site weights can be carried across the relabeling. The one-particle generator is the negative difference convention. For two particles the symmetric functions on ordered pairs are exactly functions on the finite occupation space. Moves out of a repeated site occur twice, whereas attraction to the site of the other particle adds one to the destination parameter. Thus the deposited symmetric spectrum is the spectrum of the source generator with the same sign. Irreducibility of the two chains follows by moving each particle along graph paths using strictly positive rates. Both are reversible by the stated one-particle and Dirichlet-multinomial weights. Their real spectral gaps are their least positive eigenvalues. The one-particle spectrum injects into the two-particle spectrum via the sum of the one-particle eigenfunction at the two positions, which Lean proves including collision states. The new two-site calculation matches the full target at that size and does not establish the general converse. The cited small-weight limit and equal-conductance result supply only cases, and the source proposes an all-weight extension.",
+  "source_digest": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
+  "target_id": "proposition"
+}
