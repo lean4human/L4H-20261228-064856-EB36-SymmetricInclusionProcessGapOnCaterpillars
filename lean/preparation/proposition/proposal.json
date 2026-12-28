@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$T$ is a caterpillar",
+      "id": "size",
+      "lean_fragment": "∀ n m : ℕ, 2 ≤ n → 1 ≤ m → m ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a caterpillar",
+      "id": "spine",
+      "lean_fragment": "i.val < m ∧ ((j.val < m ∧ i.val + 1 = j.val) ∨\n    (m ≤ j.val ∧ (parent j).val = i.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all conductances",
+      "id": "edges",
+      "lean_fragment": "∀ i j, c i j = c j i ∧ 0 ≤ c i j ∧\n    (0 < c i j ↔ sipForward parent i j ∨ sipForward parent j i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all conductances and all site weights",
+      "id": "data",
+      "lean_fragment": "sipConductance parent c → ∀ a : Fin n → ℝ, (∀ x, 0 < a x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{gap}_1(T,\\alpha)",
+      "id": "one",
+      "lean_fragment": "∑ z, c x z * a z * (f x - f z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{gap}_1(T,\\alpha)",
+      "id": "walk",
+      "lean_fragment": "{r | 0 < r ∧ ∃ f : Fin n → ℝ, (∃ x, f x ≠ 0) ∧\n    ∀ x, sipOne c a f x = r * f x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{gap}_2(T,\\alpha)",
+      "id": "pair",
+      "lean_fragment": "(∑ z, c x z * (a z + if z = y then 1 else 0) * (g x y - g z y)) +\n  (∑ z, c y z * (a z + if z = x then 1 else 0) * (g x y - g x z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{gap}_2(T,\\alpha)",
+      "id": "symmetric",
+      "lean_fragment": "{r | 0 < r ∧ ∃ g : Fin n → Fin n → ℝ, (∀ x y, g x y = g y x) ∧\n    (∃ x y, g x y ≠ 0) ∧ ∀ x y, sipTwo c a g x y = r * g x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$",
+      "id": "gap",
+      "lean_fragment": "∃ r : ℝ, IsLeast (sipTwoSpectrum c a) r ∧ IsLeast (sipOneSpectrum c a) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34db749ee9864982004c612a9f33a7f098487e83",
+  "reading": {
+    "en": {
+      "contribution": "Numbering the spine first permits any leaf arrangement. A symmetric function of two sites keeps double occupation and makes both jump rates explicit.",
+      "credit": "Shmalo asks the question for caterpillars. Kim and Sau studied the one and two particle gaps. Feng, Miclo and Wang gave the spectral calculation used for stars.",
+      "motivation": "Attraction favors a jump to an occupied site. Can two particles on a tree with a single spine have a slower relaxation mode than a lone walker?",
+      "statement": "For the symmetric inclusion process on every finite caterpillar tree $T$ with at least two vertices, every choice of positive edge conductances $c$ and positive site weights $\\alpha$ satisfies $\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$.",
+      "title": "One and two particle spectral gaps for the symmetric inclusion process on caterpillars"
+    },
+    "zh": {
+      "contribution": "先给主路径编号，可以表示叶子的任意分布。用两个顶点的对称函数表示双粒子状态，保留同点占据和两项跳跃速率。",
+      "credit": "Shmalo 提出毛毛虫树上的猜想。Kim 和 Sau 研究了单粒子与双粒子谱隙。Feng、Miclo 和 Wang 的谱计算用于等电导星图。",
+      "motivation": "粒子更容易跳到已有粒子的顶点。在只有一条主路径、其余顶点均为相邻叶子的树上，这种吸引能否让两个粒子比单粒子弛豫得更慢？",
+      "statement": "对每棵至少有两个顶点的有限毛毛虫树 $T$，任取正边电导 $c$ 和正点权 $\\alpha$，对称包含过程的双粒子谱隙与单粒子谱隙相等，即 $\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$。",
+      "title": "毛毛虫树上对称包含过程的单粒子与双粒子谱隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-064856-EB36-SymmetricInclusionProcessGapOnCaterpillars",
+  "review_scope": {
+    "boundary_cases": "A single spine vertex gives a star and a spine containing all vertices gives a path. On a unit edge from zero to one the rate from double occupancy at zero to a split pair is twice the site weight at one. The reverse rate is the site weight at zero plus one. A triangle or an asymmetric conductance matrix is invalid.",
+    "correspondence": {
+      "conclusion": "Each spectrum contains precisely the positive real eigenvalues of the negative generator on its occupation space. An eigenfunction must be nonzero somewhere. A common least element requires attainment and excludes every smaller positive eigenvalue for each process.",
+      "correspondence": "An occupation vector of total two is an unordered pair with repetitions. Pullback identifies functions on these vectors with symmetric functions on ordered pairs. Moving either particle gives the corresponding sum, with a unit increment if the other particle occupies the destination. A diagonal destination equal to the starting site has zero conductance. When both particles start together, the two moves to a neighbor give the same term twice. Thus the pair operator on symmetric functions is exactly the negative occupation generator, with no labeled antisymmetric modes. Each finite chain is irreducible since particles can follow paths and share sites. The positive reversible law on page 1 makes the negative generator similar to a real symmetric positive semidefinite matrix by diagonal conjugation. It has a simple zero and positive eigenvalues on the remaining space.",
+      "definitions": "The first m vertices in order make a path. Each remaining vertex has exactly its assigned spine neighbor. This makes a connected acyclic graph. Conversely Lemma 7 gives this labeling of any caterpillar. Values of parent on the spine have no effect and can be filled because the spine is nonempty. Relabeling conjugates both matrices by permutations.",
+      "hypotheses": "The strict positivity test in both orientations, symmetry and nonnegativity give exactly positive conductances on edges and zero elsewhere, including loops. There is no bound or normalization on the positive site weights.",
+      "reviewer": "site-review--M1sR3ICw9acMyTX0rUC2DjyiS27eYKsENqCBnttM_U",
+      "scope": "Exactly Conjecture 4. Proposition 11 is a reduction. The target retains all caterpillars and all positive weights without a smallness assumption.",
+      "source_statement": "The quantifiers range over every finite caterpillar of order at least two, a single set of symmetric positive edge conductances and a single positive site weight function shared by the two processes."
+    },
+    "dependencies": "Mathlib supplies the real numbers, finite sums and least elements. The graph representation, negative generators and eigenvalue predicates are defined in the target.",
+    "domains": "The vertex count and spine length are natural numbers. All rates, functions and eigenvalues are real. Both sums run over the entire vertex set.",
+    "nonvacuity": "The two vertex tree with unit conductance and unit site weights satisfies the assumptions. The single walker has eigenfunction with values one and minus one. The pair has values one, zero and minus one at the doubled left site, the split pair and the doubled right site, respectively. Both give eigenvalue two.",
+    "preparer": "site-publication-34db749ee9864982004c612a9f33a7f098487e83",
+    "reviewer": "site-review--M1sR3ICw9acMyTX0rUC2DjyiS27eYKsENqCBnttM_U",
+    "source_sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
+    "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yitzchak Shmalo"
+    ],
+    "locator": "Section 1, page 3, Conjecture 4",
+    "path": "README.md",
+    "prior_credit": "Kim and Sau proved the identity for sufficiently large site weights and found counterexamples on tori. Shmalo established a small weight result on caterpillars and used the star chain of Feng, Miclo and Wang with spectral inclusion to treat stars of equal conductance.",
+    "revision": "34db749ee9864982004c612a9f33a7f098487e83",
+    "sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc"
+  },
+  "source_digest": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
+  "sources": {
+    "README.md": {
+      "sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Order.Bounds.Defs\n\ndef sipForward {n m : ℕ} (parent : Fin n → Fin m) (i j : Fin n) : Prop :=\n  i.val < m ∧ ((j.val < m ∧ i.val + 1 = j.val) ∨\n    (m ≤ j.val ∧ (parent j).val = i.val))\n\ndef sipConductance {n m : ℕ} (parent : Fin n → Fin m)\n    (c : Fin n → Fin n → ℝ) : Prop :=\n  ∀ i j, c i j = c j i ∧ 0 ≤ c i j ∧\n    (0 < c i j ↔ sipForward parent i j ∨ sipForward parent j i)\n\nnoncomputable def sipOne {n : ℕ} (c : Fin n → Fin n → ℝ)\n    (a f : Fin n → ℝ) (x : Fin n) : ℝ :=\n  ∑ z, c x z * a z * (f x - f z)\n\nnoncomputable def sipTwo {n : ℕ} (c : Fin n → Fin n → ℝ)\n    (a : Fin n → ℝ) (g : Fin n → Fin n → ℝ) (x y : Fin n) : ℝ :=\n  (∑ z, c x z * (a z + if z = y then 1 else 0) * (g x y - g z y)) +\n  (∑ z, c y z * (a z + if z = x then 1 else 0) * (g x y - g x z))\n\ndef sipOneSpectrum {n : ℕ} (c : Fin n → Fin n → ℝ) (a : Fin n → ℝ) : Set ℝ :=\n  {r | 0 < r ∧ ∃ f : Fin n → ℝ, (∃ x, f x ≠ 0) ∧\n    ∀ x, sipOne c a f x = r * f x}\n\ndef sipTwoSpectrum {n : ℕ} (c : Fin n → Fin n → ℝ) (a : Fin n → ℝ) : Set ℝ :=\n  {r | 0 < r ∧ ∃ g : Fin n → Fin n → ℝ, (∀ x y, g x y = g y x) ∧\n    (∃ x y, g x y ≠ 0) ∧ ∀ x y, sipTwo c a g x y = r * g x y}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 2 ≤ n → 1 ≤ m → m ≤ n →\n    ∀ parent : Fin n → Fin m, ∀ c : Fin n → Fin n → ℝ,\n    sipConductance parent c → ∀ a : Fin n → ℝ, (∀ x, 0 < a x) →\n    ∃ r : ℝ, IsLeast (sipTwoSpectrum c a) r ∧ IsLeast (sipOneSpectrum c a) r\n",
+    "state": "preparing",
+    "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd"
+  },
+  "target_id": "proposition"
+}
