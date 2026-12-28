@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd",
-      "source": {
-        "revision": "34db749ee9864982004c612a9f33a7f098487e83",
-        "path": "README.md",
-        "sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
-        "authors": [
-          "Yitzchak Shmalo"
-        ],
-        "locator": "Section 1, page 3, Conjecture 4",
-        "prior_credit": "Kim and Sau proved the identity for sufficiently large site weights and found counterexamples on tori. Shmalo established a small weight result on caterpillars and used the star chain of Feng, Miclo and Wang with spectral inclusion to treat stars of equal conductance."
-      },
       "reading": {
         "en": {
           "statement": "For the symmetric inclusion process on every finite caterpillar tree $T$ with at least two vertices, every choice of positive edge conductances $c$ and positive site weights $\\alpha$ satisfies $\\mathrm{gap}_2(T,\\alpha)=\\mathrm{gap}_1(T,\\alpha)$.",
@@ -35,7 +23,43 @@
           "title": "毛毛虫树上对称包含过程的单粒子与双粒子谱隙",
           "value": "这将判定在一条路径上任意添接叶子后，两个相互吸引的粒子是否始终不会比单个粒子弛豫得更慢。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A single spine vertex gives a star and a spine containing all vertices gives a path. On a unit edge from zero to one the rate from double occupancy at zero to a split pair is twice the site weight at one. The reverse rate is the site weight at zero plus one. A triangle or an asymmetric conductance matrix is invalid.",
+        "correspondence": {
+          "conclusion": "Each spectrum contains precisely the positive real eigenvalues of the negative generator on its occupation space. An eigenfunction must be nonzero somewhere. A common least element requires attainment and excludes every smaller positive eigenvalue for each process.",
+          "correspondence": "An occupation vector of total two is an unordered pair with repetitions. Pullback identifies functions on these vectors with symmetric functions on ordered pairs. Moving either particle gives the corresponding sum, with a unit increment if the other particle occupies the destination. A diagonal destination equal to the starting site has zero conductance. When both particles start together, the two moves to a neighbor give the same term twice. Thus the pair operator on symmetric functions is exactly the negative occupation generator, with no labeled antisymmetric modes. Each finite chain is irreducible since particles can follow paths and share sites. The positive reversible law on page 1 makes the negative generator similar to a real symmetric positive semidefinite matrix by diagonal conjugation. It has a simple zero and positive eigenvalues on the remaining space.",
+          "definitions": "The first m vertices in order make a path. Each remaining vertex has exactly its assigned spine neighbor. This makes a connected acyclic graph. Conversely Lemma 7 gives this labeling of any caterpillar. Values of parent on the spine have no effect and can be filled because the spine is nonempty. Relabeling conjugates both matrices by permutations.",
+          "hypotheses": "The strict positivity test in both orientations, symmetry and nonnegativity give exactly positive conductances on edges and zero elsewhere, including loops. There is no bound or normalization on the positive site weights.",
+          "reviewer": "site-review--M1sR3ICw9acMyTX0rUC2DjyiS27eYKsENqCBnttM_U",
+          "scope": "Exactly Conjecture 4. Proposition 11 is a reduction. The target retains all caterpillars and all positive weights without a smallness assumption.",
+          "source_statement": "The quantifiers range over every finite caterpillar of order at least two, a single set of symmetric positive edge conductances and a single positive site weight function shared by the two processes."
+        },
+        "dependencies": "Mathlib supplies the real numbers, finite sums and least elements. The graph representation, negative generators and eigenvalue predicates are defined in the target.",
+        "domains": "The vertex count and spine length are natural numbers. All rates, functions and eigenvalues are real. Both sums run over the entire vertex set.",
+        "evidence": {
+          "audit_sha256": "457dda57f3a4930cf31b06bc5c1485377899d2cdd6e272979e1452aad35f21ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0c1b9e1ac3fbfd290ea9e604085cb547858ae22a91d230fd5cc8fbb82acff50"
+        },
+        "nonvacuity": "The two vertex tree with unit conductance and unit site weights satisfies the assumptions. The single walker has eigenfunction with values one and minus one. The pair has values one, zero and minus one at the doubled left site, the split pair and the doubled right site, respectively. Both give eigenvalue two.",
+        "preparer": "site-publication-34db749ee9864982004c612a9f33a7f098487e83",
+        "reviewer": "site-review--M1sR3ICw9acMyTX0rUC2DjyiS27eYKsENqCBnttM_U",
+        "source_sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc",
+        "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd"
+      },
+      "source": {
+        "authors": [
+          "Yitzchak Shmalo"
+        ],
+        "locator": "Section 1, page 3, Conjecture 4",
+        "path": "README.md",
+        "prior_credit": "Kim and Sau proved the identity for sufficiently large site weights and found counterexamples on tori. Shmalo established a small weight result on caterpillars and used the star chain of Feng, Miclo and Wang with spectral inclusion to treat stars of equal conductance.",
+        "revision": "34db749ee9864982004c612a9f33a7f098487e83",
+        "sha256": "76ef75a4ad4e2c40fed1401ef84b21b0d827ea710bbbc789bf2178487a9628cc"
+      },
+      "state": "ready",
+      "target_digest": "b845e20614aafb601b4aae020e68fee40e7033f1ab64902dda8bd098b34ac3cd"
     }
   }
 }
